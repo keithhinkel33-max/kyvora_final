@@ -3,682 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a10">
+  <meta name="theme-color" content="#f5f5f2">
   <title>KYVORA — Imagine Beyond</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090a10;
-      --surface: #11131d;
-      --surface-2: #191b29;
-      --line: #292c3c;
-      --text: #f4f4fa;
-      --muted: #a0a2b3;
-      --accent: #a58aff;
-      --accent-2: #59e4d1;
-      --viewer-height: 680px;
-    }
-
-    body[data-theme="light"] {
       color-scheme: light;
-      --bg: #f3f4f8;
+      --bg: #f5f5f2;
       --surface: #fff;
-      --surface-2: #e9ebf2;
-      --line: #d7d9e3;
-      --text: #171824;
-      --muted: #606477;
-      --accent: #7653df;
-      --accent-2: #078e85;
-    }
-
-    body[data-theme="midnight"] {
-      --bg: #030407;
-      --surface: #090b12;
-      --surface-2: #11141e;
-      --line: #202638;
-      --text: #f1f3ff;
-      --muted: #999fb5;
-      --accent: #778cff;
-      --accent-2: #41d9e6;
-    }
-
-    body[data-theme="forest"] {
-      --bg: #07100e;
-      --surface: #0e1916;
-      --surface-2: #17241f;
-      --line: #273a32;
-      --text: #ecf7f0;
-      --muted: #a2b8ab;
-      --accent: #89d79b;
-      --accent-2: #52d8c0;
+      --surface-2: #eeeeeb;
+      --line: #deded9;
+      --text: #111;
+      --muted: #65655f;
+      --accent: #151515;
+      --accent-2: #77776f;
+      --viewer-height: 640px;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(ellipse at 75% 10%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 38%), var(--bg);
+      background: var(--bg);
       color: var(--text);
       font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      transition: background .2s, color .2s;
+      transition: background .35s ease, color .35s ease;
     }
     button, input, textarea, select { font: inherit; }
     button { color: inherit; }
     .app { min-height: 100vh; display: flex; flex-direction: column; }
+
     header {
-      height: 70px; padding: 0 4vw; display: flex; align-items: center;
-      justify-content: space-between; border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(16px);
+      height: 72px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      background: #f5f5f2eF;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: .18em; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:850; letter-spacing:.2em; }
     .brand-mark {
-      width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px;
-      color: #080910; background: linear-gradient(130deg,var(--accent),var(--accent-2)); letter-spacing: 0;
+      width:32px; height:32px; display:grid; place-items:center;
+      border-radius:50%; background:#111; color:#fff; font-weight:800;
+      animation: mark-pulse 4s ease-in-out infinite;
     }
-    nav { display:flex; gap: 22px; }
-    nav a { text-decoration:none; color:var(--muted); font-size:13px; }
+    nav { display:flex; gap:26px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; transition:color .2s; }
     nav a:hover, nav a.active { color:var(--text); }
-    .header-actions { display:flex; align-items:center; gap:9px; }
+
+    .header-actions { display:flex; align-items:center; gap:8px; }
     .button {
-      border:1px solid var(--line); border-radius:10px; padding:9px 13px;
-      background:var(--surface-2); cursor:pointer; transition:.18s;
+      border:1px solid var(--line); border-radius:999px; padding:9px 14px;
+      background:var(--surface); cursor:pointer; transition:transform .2s, background .2s, color .2s;
     }
-    .button:hover { transform:translateY(-1px); border-color:var(--accent); }
-    .button.primary {
-      color:#090910; border:0; font-weight:750;
-      background:linear-gradient(110deg,var(--accent),var(--accent-2));
+    .button:hover { transform:translateY(-2px); background:var(--surface-2); }
+    .button.primary { color:#fff; background:#111; border-color:#111; font-weight:750; }
+    .button.primary:hover { background:#333; }
+
+    main { flex:1; width:min(1500px,92vw); margin:0 auto; padding:58px 0 70px; }
+    .hero { animation: rise-in .7s both; }
+    .eyebrow { font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+    h1 { font-size:clamp(42px,6.8vw,82px); line-height:.98; letter-spacing:-.075em; margin:13px 0 14px; }
+    .headline-mark { display:inline-block; position:relative; }
+    .headline-mark::after {
+      content:""; position:absolute; left:0; bottom:-7px; height:5px; width:100%;
+      background:#111; transform:scaleX(0); transform-origin:left;
+      animation: underline-in .85s .45s ease forwards;
     }
-    main { width:min(1500px,94vw); margin:0 auto; padding:42px 0 58px; flex:1; }
-    .eyebrow { color:var(--accent-2); text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.2em; }
-    h1 { font-size:clamp(34px,4vw,52px); letter-spacing:-.045em; margin:9px 0 5px; }
-    .intro { margin:0; max-width:750px; color:var(--muted); }
-    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; margin-top:28px; align-items:start; }
-    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-    .viewer { min-width:0; }
-    .viewer-bar { min-height:54px; display:flex; align-items:center; justify-content:space-between; padding:0 15px; border-bottom:1px solid var(--line); gap:10px; }
-    .viewer-name { font-size:13px; font-weight:750; }
-    .viewer-actions { display:flex; gap:7px; }
-    .small { padding:6px 9px; font-size:12px; }
-    #scene { height:var(--viewer-height); min-height:360px; max-height:80vh; position:relative; background:radial-gradient(ellipse at center,#25243a,#11121b 68%); }
-    #scene canvas { display:block; width:100%; height:100%; }
-    .scene-hint { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); pointer-events:none; white-space:nowrap; padding:6px 10px; border:1px solid #ffffff20; border-radius:999px; background:#080910b8; color:#d5d6e0; font-size:11px; }
-    .resize-row { display:flex; align-items:center; gap:10px; padding:10px 15px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
-    input[type="range"] { accent-color:var(--accent); }
-    .resize-row input { flex:1; }
-    .side { padding:16px; }
-    .section-title { margin:0 0 9px; font-size:12px; font-weight:800; }
-    .field { margin-bottom:17px; }
-    textarea, input[type="text"], input[type="email"], input[type="password"], select {
-      width:100%; padding:10px 11px; border:1px solid var(--line); border-radius:10px;
-      color:var(--text); background:var(--bg); outline:none;
-    }
-    textarea { min-height:86px; resize:vertical; }
-    textarea:focus, input:focus, select:focus { border-color:var(--accent); }
-    .help, .notice { color:var(--muted); font-size:11px; margin:6px 0 0; }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .two-col label { font-size:11px; color:var(--muted); display:grid; gap:5px; }
-    .swatches { display:flex; gap:10px; }
-    .swatch { width:27px; height:27px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
-    .swatch.selected { outline:2px solid var(--text); outline-offset:2px; }
-    .full { width:100%; }
-    .divider { border:0; border-top:1px solid var(--line); margin:16px 0; }
-    .parts { display:flex; gap:7px; flex-wrap:wrap; }
-    .part-btn { font-size:11px; padding:6px 8px; }
-    .part-btn.selected { border-color:var(--accent); color:var(--accent); }
-    .row { display:flex; gap:8px; }
-    .row > * { flex:1; }
-    .saved-list { display:grid; gap:7px; max-height:115px; overflow:auto; }
-    .saved-item { text-align:left; font-size:11px; }
-    .chat-log { min-height:75px; max-height:140px; overflow:auto; display:grid; gap:7px; margin-bottom:8px; }
-    .bubble { padding:8px 10px; border:1px solid var(--line); border-radius:10px; font-size:12px; overflow-wrap:anywhere; }
-    .bubble.assistant { background:var(--surface-2); }
-    .bubble.user { border-color:color-mix(in srgb,var(--accent) 50%,var(--line)); }
-    .modal-backdrop { position:fixed; inset:0; background:#0009; display:none; place-items:center; z-index:10; padding:18px; }
-    .modal-backdrop.open { display:grid; }
-    .modal { width:min(420px,100%); background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 24px 80px #0008; }
-    .modal h2 { margin:0 0 5px; }
-    .modal form { display:grid; gap:10px; margin-top:15px; }
-    .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
-    .warning { color:var(--muted); font-size:11px; }
-    footer { border-top:1px solid var(--line); padding:19px 4vw; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; }
-    @media(max-width:900px) {
-      nav { display:none; }
-      .workspace { grid-template-columns:1fr; }
-      #scene { height: min(68vh,620px); }
-    }
-    @media(max-width:520px) {
-      header { padding:0 3vw; }
-      .header-actions .subtle { display:none; }
-      main { width:94vw; padding-top:30px; }
-      .viewer-bar { padding:0 9px; }
-      .small { padding:6px; }
-      footer { flex-direction:column; gap:5px; }
-    }
-  </style>
-</head>
-<body data-theme="dark">
-  <div class="app">
-    <header>
-      <div class="brand"><span class="brand-mark">K</span><span>KYVORA</span></div>
-      <nav>
-        <a class="active" href="#create">Create</a><a href="#projects">Projects</a><a href="#assistant">KIV AI</a>
-      </nav>
-      <div class="header-actions">
-        <button class="button subtle" id="settingsOpen">⚙ Settings</button>
-        <button class="button" id="accountOpen">Sign in</button>
-      </div>
-    </header>
+    .intro { max-width:700px; margin:0; color:var(--muted); font-size:16px; }
 
-    <main>
-      <div class="eyebrow">3D creation studio</div>
-      <h1>Imagine beyond.</h1>
-      <p class="intro">Build a 3D scene from an idea, inspect it, and customize the demo parts. Real prompt-to-3D generation and online accounts require a backend service.</p>
-
-      <section class="workspace" id="create">
-        <div class="card viewer">
-          <div class="viewer-bar">
-            <div class="viewer-name">3D Workspace <span id="modelLabel">· Demo scene</span></div>
-            <div class="viewer-actions">
-              <button class="button small" id="wireButton">Wireframe</button>
-              <button class="button small" id="spinButton">Pause spin</button>
-              <button class="button small" id="resetButton">Reset</button>
-            </div>
-          </div>
-          <div id="scene"><div class="scene-hint">Drag to orbit · Scroll to zoom</div></div>
-          <div class="resize-row">
-            <span>Workspace size</span><input id="viewerSize" type="range" min="380" max="900" value="680">
-            <span id="viewerSizeValue">680 px</span>
-          </div>
-        </div>
-
-        <aside class="card side">
-          <div class="field">
-            <p class="section-title">Describe your scene</p>
-            <textarea id="prompt" maxlength="700" placeholder="A dragon standing beside a knight holding a sword, on a rocky mountain..."></textarea>
-            <p class="help">The demo uses your prompt as a project title. It does not generate complex models yet.</p>
-          </div>
-
-          <div class="field">
-            <p class="section-title">Demo object</p>
-            <select id="shape">
-              <option value="dragon">Dragon-inspired scene</option>
-              <option value="person">Person / character</option>
-              <option value="sword">Sword</option>
-              <option value="creature">Fantasy creature</option>
-              <option value="castle">Castle</option>
-              <option value="spaceship">Spaceship</option>
-              <option value="tree">Tree</option>
-              <option value="crystal">Crystal</option>
-              <option value="orb">Faceted orb</option>
-              <option value="torus">Torus knot</option>
-            </select>
-          </div>
-
-          <div class="field two-col">
-            <label>Width <input id="width" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
-            <label>Height <input id="height" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
-          </div>
-          <div class="field two-col">
-            <label>Depth <input id="depth" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
-            <label>Detail <select id="detail"><option value="1">Standard</option><option value="2">More detail</option><option value="3">High detail</option></select></label>
-          </div>
-
-          <div class="field">
-            <p class="section-title">Color</p>
-            <div class="swatches">
-              <button class="swatch selected" data-color="#a58aff" style="background:#a58aff" aria-label="Purple"></button>
-              <button class="swatch" data-color="#59e4d1" style="background:#59e4d1" aria-label="Mint"></button>
-              <button class="swatch" data-color="#ff7098" style="background:#ff7098" aria-label="Pink"></button>
-              <button class="swatch" data-color="#ffc86a" style="background:#ffc86a" aria-label="Gold"></button>
-              <button class="swatch" data-color="#e8ecf7" style="background:#e8ecf7" aria-label="Silver"></button>
-            </div>
-          </div>
-
-          <div class="field">
-            <p class="section-title">Scene parts (demo)</p>
-            <div class="parts" id="parts"></div>
-            <div class="row" style="margin-top:8px">
-              <button class="button small" id="removePart">Remove selected</button>
-              <select id="replacement"><option value="crystal">Crystal</option><option value="orb">Orb</option><option value="sword">Sword</option><option value="tree">Tree</option><option value="person">Person</option></select>
-              <button class="button small" id="replacePart">Replace</button>
-            </div>
-            <p class="help">This changes simple demo shapes, not individual parts of an AI-generated mesh.</p>
-          </div>
-
-          <button class="button primary full" id="generateButton">Create demo scene</button>
-          <p class="notice" id="notice" aria-live="polite"></p>
-
-          <hr class="divider">
-          <div class="row">
-            <button class="button" id="saveProject">Save project</button>
-            <button class="button" id="exportModel">Download GLB</button>
-          </div>
-          <p class="help">Projects save in this browser only. Sign-in is not connected to a server.</p>
-
-          <hr class="divider">
-          <div id="projects">
-            <p class="section-title">Saved projects</p>
-            <div class="saved-list" id="savedList"></div>
-          </div>
-
-          <hr class="divider">
-          <div id="assistant">
-            <p class="section-title">KIV AI · demo assistant</p>
-            <div class="chat-log" id="chatLog" aria-live="polite">
-              <div class="bubble assistant">Hi! I can answer simple questions about this demo and help brainstorm a scene. I’m not connected to a real AI service.</div>
-            </div>
-            <div class="row">
-              <input id="chatInput" type="text" placeholder="Ask KIV a question…" aria-label="Ask KIV">
-              <button class="button" id="chatSend">Send</button>
-            </div>
-          </div>
-        </aside>
-      </section>
-    </main>
-
-    <footer><span>© 2026 KYVORA</span><span>Imagine Beyond</span></footer>
-  </div>
-
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal">
-      <h2 id="settingsTitle">Settings</h2>
-      <p class="help">Choose a saved theme for this browser.</p>
-      <div class="field" style="margin-top:16px">
-        <label class="section-title" for="themeSelect">Website theme</label>
-        <select id="themeSelect">
-          <option value="dark">Dark</option><option value="light">Light</option>
-          <option value="midnight">Midnight black</option><option value="forest">Forest</option>
-        </select>
-      </div>
-      <div class="modal-actions"><button class="button" data-close="settingsModal">Done</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-    <div class="modal">
-      <h2 id="accountTitle">Sign in to Kyvora</h2>
-      <p class="warning">Demo only: this form does not create a real account or send email. Add a secure authentication provider before launch.</p>
-      <form id="accountForm">
-        <input type="email" id="accountEmail" placeholder="Email address" required>
-        <input type="password" id="accountPassword" placeholder="Password (demo only)" required minlength="6">
-        <button class="button primary" type="submit">Continue (demo)</button>
-      </form>
-      <div class="modal-actions"><button class="button" data-close="accountModal">Cancel</button></div>
-    </div>
-  </div>
-
-  <script type="module">
-    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js";
-    import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/controls/OrbitControls.js";
-    import { GLTFExporter } from "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/exporters/GLTFExporter.js";
-
-    const $ = (selector) => document.querySelector(selector);
-    const host = $("#scene");
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#11121b");
-
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(4, 3, 7);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    host.prepend(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.target.set(0, 0.35, 0);
-
-    scene.add(new THREE.HemisphereLight("#e3e1ff", "#252331", 2.2));
-    const keyLight = new THREE.DirectionalLight("#fff5e8", 3.2);
-    keyLight.position.set(4, 7, 5);
-    keyLight.castShadow = true;
-    scene.add(keyLight);
-    const fillLight = new THREE.PointLight("#56dce1", 28, 16);
-    fillLight.position.set(-4, 2, -3);
-    scene.add(fillLight);
-
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(7, 64),
-      new THREE.MeshStandardMaterial({ color: "#171925", roughness: 0.92 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -1.15;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const grid = new THREE.GridHelper(12, 24, "#42435d", "#282a3a");
-    grid.position.y = -1.14;
-    scene.add(grid);
-
-    const root = new THREE.Group();
-    scene.add(root);
-    let color = "#a58aff";
-    let wireframe = false;
-    let spinning = true;
-    let selectedPart = null;
-    let partCounter = 0;
-
-    const mat = (hex = color, roughness = 0.42, metalness = 0.18) =>
-      new THREE.MeshStandardMaterial({ color: hex, roughness, metalness, wireframe });
-
-    function addPart(name, geometry, position, scale = [1,1,1], hex = color) {
-      const object = new THREE.Mesh(geometry, mat(hex));
-      object.name = name;
-      object.position.set(...position);
-      object.scale.set(...scale);
-      object.castShadow = true;
-      object.receiveShadow = true;
-      object.userData.partId = ++partCounter;
-      root.add(object);
-      return object;
-    }
-
-    function addOrb(name, position, scale, hex = color, detail = 1) {
-      return addPart(name, new THREE.IcosahedronGeometry(0.65, detail), position, scale, hex);
-    }
-
-    function clearRoot() {
-      while (root.children.length) {
-        const object = root.children.pop();
-        object.geometry?.dispose();
-        object.material?.dispose();
-      }
-      selectedPart = null;
-    }
-
-    function buildScene(kind) {
-      clearRoot();
-      const detail = Number($("#detail").value);
-      const c = color;
-
-      if (kind === "dragon") {
-        addOrb("Dragon body", [0,0.2,0], [1.5,.75,.7], c, detail);
-        addOrb("Dragon head", [1.05,.8,0], [.65,.58,.55], "#6ce0cf", detail);
-        addPart("Dragon snout", new THREE.ConeGeometry(.28,.8,8), [1.55,.65,0], [.8,1,.8], "#6ce0cf").rotation.z = -Math.PI/2;
-        addPart("Left wing", new THREE.ConeGeometry(.85,1.7,5), [-.35,1.2,-.55], [1,1,.2], "#8069c8").rotation.z = Math.PI/2;
-        addPart("Right wing", new THREE.ConeGeometry(.85,1.7,5), [-.35,1.2,.55], [1,1,.2], "#8069c8").rotation.z = Math.PI/2;
-        addPart("Tail", new THREE.ConeGeometry(.18,1.4,8), [-1.35,.2,0], [1,1,1], c).rotation.z = Math.PI/2;
-        addPart("Knight body", new THREE.CylinderGeometry(.28,.38,.9,8), [.15,-.15,1.15], [1,1,1], "#b5bdcc");
-        addOrb("Knight head", [.15,.52,1.15], [.45,.45,.45], "#d8c2a0", detail);
-        addPart("Sword blade", new THREE.BoxGeometry(.11,1.5,.12), [.72,.35,1.15], [1,1,1], "#dfeafa").rotation.z = -.35;
-      } else if (kind === "person") {
-        addPart("Body", new THREE.CylinderGeometry(.3,.42,1.1,10), [0,0,0], [1,1,1], "#8d78e8");
-        addOrb("Head", [0,.9,0], [.55,.55,.55], "#e4c4a4", detail);
-        addPart("Left arm", new THREE.CylinderGeometry(.12,.15,.85,8), [-.5,.12,0], [1,1,1], c).rotation.z = -.6;
-        addPart("Right arm", new THREE.CylinderGeometry(.12,.15,.85,8), [.5,.12,0], [1,1,1], c).rotation.z = .6;
-        addPart("Legs", new THREE.BoxGeometry(.55,.75,.35), [0,-.8,0], [1,1,1], "#53617f");
-      } else if (kind === "sword") {
-        addPart("Blade", new THREE.BoxGeometry(.16,2.1,.13), [0,.35,0], [1,1,1], "#d9e4f2");
-        addPart("Guard", new THREE.BoxGeometry(.85,.13,.2), [0,-.72,0], [1,1,1], "#d9ad64");
-        addPart("Handle", new THREE.CylinderGeometry(.12,.12,.7,10), [0,-1.12,0], [1,1,1], "#76503c");
-      } else if (kind === "creature") {
-        addOrb("Creature body", [0,0,0], [1.2,.8,.8], c, detail);
-        addOrb("Creature head", [.85,.65,0], [.65,.65,.65], "#65d9c4", detail);
-        for (const x of [-.65,.65]) addPart("Creature leg", new THREE.CylinderGeometry(.12,.17,.8,8), [x,-.65,0], [1,1,1], "#65d9c4");
-        addPart("Creature horn", new THREE.ConeGeometry(.15,.55,8), [.8,1.22,-.28], [1,1,1], "#f4d18c");
-      } else if (kind === "castle") {
-        addPart("Keep", new THREE.BoxGeometry(1.7,1.8,1.4), [0,-.1,0], [1,1,1], c);
-        for (const x of [-.9,.9]) for (const z of [-.65,.65]) {
-          addPart("Tower", new THREE.CylinderGeometry(.3,.35,2.4,8), [x,.15,z], [1,1,1], "#7f73b9");
-          addPart("Tower roof", new THREE.ConeGeometry(.42,.7,8), [x,1.7,z], [1,1,1], "#d38279");
-        }
-        addPart("Gate", new THREE.BoxGeometry(.55,.9,.08), [0,-.55,.73], [1,1,1], "#503d36");
-      } else if (kind === "spaceship") {
-        addPart("Hull", new THREE.ConeGeometry(.75,2.3,8), [0,.1,0], [1,1,1], c).rotation.z = -Math.PI/2;
-        addPart("Cockpit", new THREE.SphereGeometry(.48,24,16), [.25,.05,0], [1.1,.75,.75], "#56dce1");
-        addPart("Left wing", new THREE.BoxGeometry(.9,.12,.5), [-.3,-.15,-.8], [1,1,1], "#ba8eff");
-        addPart("Right wing", new THREE.BoxGeometry(.9,.12,.5), [-.3,-.15,.8], [1,1,1], "#ba8eff");
-      } else if (kind === "tree") {
-        addPart("Trunk", new THREE.CylinderGeometry(.18,.28,1.4,8), [0,-.35,0], [1,1,1], "#8a6041");
-        addPart("Canopy", new THREE.ConeGeometry(.9,1.7,8), [0,.8,0], [1,1,1], "#61c98d");
-        addPart("Canopy top", new THREE.ConeGeometry(.65,1.2,8), [0,1.65,0], [1,1,1], "#86e1a1");
-      } else if (kind === "crystal") {
-        addPart("Crystal", new THREE.OctahedronGeometry(1.2, detail), [0,.15,0], [1,1.5,1], c);
-      } else if (kind === "torus") {
-        addPart("Torus knot", new THREE.TorusKnotGeometry(.75,.25,140,16), [0,0,0], [1,1,1], c);
-      } else {
-        addOrb("Faceted orb", [0,0,0], [1.25,1.25,1.25], c, detail);
-      }
-
-      updateScale();
-      drawParts();
-    }
-
-    function updateScale() {
-      const sx = Number($("#width").value);
-      const sy = Number($("#height").value);
-      const sz = Number($("#depth").value);
-      root.scale.set(sx, sy, sz);
-    }
-
-    function drawParts() {
-      const container = $("#parts");
-      container.replaceChildren();
-      root.children.forEach((object) => {
-        const button = document.createElement("button");
-        button.className = "button part-btn" + (selectedPart === object ? " selected" : "");
-        button.textContent = object.name;
-        button.addEventListener("click", () => { selectedPart = object; drawParts(); });
-        container.append(button);
-      });
-    }
-
-    function resize() {
-      const w = host.clientWidth;
-      const h = host.clientHeight;
-      if (!w || !h) return;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    }
-    new ResizeObserver(resize).observe(host);
-
-    $("#shape").addEventListener("change", (event) => buildScene(event.target.value));
-    ["width","height","depth"].forEach((id) => $(`#${id}`).addEventListener("input", updateScale));
-    $("#detail").addEventListener("change", () => buildScene($("#shape").value));
-
-    document.querySelectorAll(".swatch").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.querySelector(".swatch.selected")?.classList.remove("selected");
-        button.classList.add("selected");
-        color = button.dataset.color;
-        buildScene($("#shape").value);
-      });
-    });
-
-    $("#viewerSize").addEventListener("input", (event) => {
-      const size = Number(event.target.value);
-      document.documentElement.style.setProperty("--viewer-height", `${size}px`);
-      $("#viewerSizeValue").textContent = `${size} px`;
-      resize();
-    });
-
-    $("#generateButton").addEventListener("click", () => {
-      buildScene($("#shape").value);
-      const prompt = $("#prompt").value.trim();
-      $("#modelLabel").textContent = prompt ? `· ${prompt.slice(0,35)}${prompt.length > 35 ? "…" : ""}` : "· Demo scene";
-      $("#notice").textContent = prompt
-        ? "Demo scene created. Connect a prompt-to-3D API to generate custom models from text."
-        : "Choose a demo object or enter a scene description.";
-    });
-
-    $("#wireButton").addEventListener("click", () => {
-      wireframe = !wireframe;
-      root.traverse((object) => { if (object.isMesh) object.material.wireframe = wireframe; });
-      $("#wireButton").textContent = wireframe ? "Solid view" : "Wireframe";
-    });
-    $("#spinButton").addEventListener("click", () => {
-      spinning = !spinning;
-      $("#spinButton").textContent = spinning ? "Pause spin" : "Resume spin";
-    });
-    $("#resetButton").addEventListener("click", () => {
-      camera.position.set(4,3,7);
-      controls.target.set(0,.35,0);
-      controls.update();
-    });
-
-    $("#removePart").addEventListener("click", () => {
-      if (!selectedPart) { $("#notice").textContent = "Select a scene part first."; return; }
-      root.remove(selectedPart);
-      selectedPart.geometry.dispose();
-      selectedPart.material.dispose();
-      selectedPart = null;
-      drawParts();
-    });
-
-    $("#replacePart").addEventListener("click", () => {
-      if (!selectedPart) { $("#notice").textContent = "Select a scene part first."; return; }
-      const old = selectedPart;
-      const position = old.position.clone();
-      const scale = old.scale.clone();
-      root.remove(old);
-      old.geometry.dispose(); old.material.dispose();
-      const replacement = $("#replacement").value;
-      const geometry = replacement === "sword"
-        ? new THREE.BoxGeometry(.16,1.5,.13)
-        : replacement === "tree"
-          ? new THREE.ConeGeometry(.65,1.4,8)
-          : new THREE.IcosahedronGeometry(.6,1);
-      selectedPart = addPart(replacement, geometry, [position.x,position.y,position.z], [scale.x,scale.y,scale.z], color);
-      drawParts();
-    });
-
-    const storageKey = "kyvora-demo-projects";
-    function getProjects() {
-      try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); }
-      catch { return []; }
-    }
-    function renderProjects() {
-      const list = $("#savedList");
-      list.replaceChildren();
-      getProjects().forEach((project, index) => {
-        const button = document.createElement("button");
-        button.className = "button saved-item";
-        button.textContent = project.name || `Project ${index + 1}`;
-        button.addEventListener("click", () => {
-          $("#prompt").value = project.prompt || "";
-          $("#shape").value = project.shape || "dragon";
-          $("#modelLabel").textContent = `· ${project.name}`;
-          buildScene($("#shape").value);
-          $("#notice").textContent = "Loaded this browser-saved demo project.";
-        });
-        list.append(button);
-      });
-      if (!list.children.length) {
-        const empty = document.createElement("span");
-        empty.className = "help";
-        empty.textContent = "No projects saved in this browser yet.";
-        list.append(empty);
-      }
-    }
-
-    $("#saveProject").addEventListener("click", () => {
-      const projects = getProjects();
-      const prompt = $("#prompt").value.trim();
-      projects.unshift({
-        name: prompt ? prompt.slice(0,45) : `${$("#shape").selectedOptions[0].text} project`,
-        prompt,
-        shape: $("#shape").value,
-        createdAt: new Date().toISOString()
-      });
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(projects.slice(0,30)));
-        renderProjects();
-        $("#notice").textContent = "Saved in this browser. It is not synced to an account.";
-      } catch {
-        $("#notice").textContent = "Could not save locally. Check your browser storage settings.";
-      }
-    });
-
-    $("#exportModel").addEventListener("click", () => {
-      const exporter = new GLTFExporter();
-      exporter.parse(root, (result) => {
-        const blob = new Blob([result], { type: "model/gltf-binary" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url; link.download = "kyvora-model.glb"; link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }, (error) => {
-        console.error(error);
-        $("#notice").textContent = "Model export failed.";
-      }, { binary: true });
-    });
-
-    function openModal(id) { $(`#${id}`).classList.add("open"); }
-    function closeModal(id) { $(`#${id}`).classList.remove("open"); }
-    $("#settingsOpen").addEventListener("click", () => openModal("settingsModal"));
-    $("#accountOpen").addEventListener("click", () => openModal("accountModal"));
-    document.querySelectorAll("[data-close]").forEach((button) => {
-      button.addEventListener("click", () => closeModal(button.dataset.close));
-    });
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (event) => {
-        if (event.target === backdrop) backdrop.classList.remove("open");
-      });
-    });
-
-    const themeKey = "kyvora-theme";
-    const savedTheme = localStorage.getItem(themeKey) || "dark";
-    document.body.dataset.theme = savedTheme;
-    $("#themeSelect").value = savedTheme;
-    $("#themeSelect").addEventListener("change", (event) => {
-      document.body.dataset.theme = event.target.value;
-      localStorage.setItem(themeKey, event.target.value);
-    });
-
-    $("#accountForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const email = $("#accountEmail").value;
-      closeModal("accountModal");
-      $("#accountOpen").textContent = email;
-      $("#notice").textContent = "Demo sign-in only. No account was created and no password was transmitted.";
-      $("#accountForm").reset();
-    });
-
-    function addBubble(text, who) {
-      const bubble = document.createElement("div");
-      bubble.className = `bubble ${who}`;
-      bubble.textContent = text;
-      $("#chatLog").append(bubble);
-      $("#chatLog").scrollTop = $("#chatLog").scrollHeight;
-    }
-    function answerKiv(question) {
-      const q = question.toLowerCase();
-      if (q.includes("save") || q.includes("project")) return "Use Save project to store a demo project in this browser. Account-based cloud sync is not connected.";
-      if (q.includes("color") || q.includes("colour") || q.includes("theme")) return "Use the color swatches to recolor demo geometry, and Settings to change the website theme.";
-      if (q.includes("size") || q.includes("resize")) return "Use the width, height, and depth sliders for the model, or Workspace size to resize the 3D preview area.";
-      if (q.includes("dragon") || q.includes("scene")) return "Choose Dragon-inspired scene, then select parts to remove or replace. Complex prompt-to-3D generation needs an AI model service.";
-      if (q.includes("export") || q.includes("download")) return "Download GLB exports the current demo geometry as a 3D file.";
-      return "I’m a multi-question demo assistant, not a connected AI model. I can explain the workspace controls, project saving, colors, resizing, and export.";
-    }
-    function sendChat() {
-      const input = $("#chatInput");
-      const question = input.value.trim();
-      if (!question) return;
-      addBubble(question, "user");
-      input.value = "";
-      setTimeout(() => addBubble(answerKiv(question), "assistant"), 180);
-    }
-    $("#chatSend").addEventListener("click", sendChat);
-    $("#chatInput").addEventListener("keydown", (event) => {
-      if (event.key === "Enter") sendChat();
-    });
-
-    buildScene($("#shape").value);
-    renderProjects();
-    resize();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      if (spinning) root.rotation.y += .003;
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
-
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 335px; gap:17px; margin-top:42px; align-items:start; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 12px 40px #00000008; }
+    .viewer { min-width:0; animation: rise-in .8s .12s both; }
+    .viewer-bar { min-height:57px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 17px; border-bottom:1px solid var(--line); 
